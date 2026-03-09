@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 DoxbinJA Instagram Scanner</title>
+    <meta name="description" content="Professional Instagram Profile Scanner by @DoxbinJA">
+    <meta name="author" content="@DoxbinJA">
+    <meta name="channel" content="@doxbinhack">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Cyber Grid Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3), 0 0 0 2px rgba(0, 255, 255, 0.3);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(0, 255, 255, 0.5);
+        }
+        
+        /* Header with DoxbinJA Branding */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .brand-title {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ffaa, #00ffff, #ff00aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            animation: glow 2s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+        
+        .brand-subtitle {
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .brand-subtitle .creator {
+            color: #00ffff;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        .brand-subtitle .channel {
+            color: #ff00aa;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 0, 170, 0.5);
+        }
+        
+        /* Neon Search Box */
+        .search-section {
+            margin-bottom: 40px;
+        }
+        
+        .neon-search {
+            display: flex;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 10px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+        
+        .neon-search:focus-within {
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        
+        .neon-search input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            background: white;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .neon-search input:focus {
+            outline: none;
+        }
+        
+        .neon-search button {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #00ffff, #00ccff);
+            color: black;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .neon-search button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transition: 0.5s;
+        }
+        
+        .neon-search button:hover::before {
+            left: 100%;
+        }
+        
+        .neon-search button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.7);
+        }
+        
+        .neon-search button:disabled {
+            opacity: 0.5;
+            transform: none;
+        }
+        
+        /* Loading Animation */
+        .loading-container {
+            text-align: center;
+            margin: 30px 0;
+            display: none;
+        }
+        
+        .loading-container.show {
+            display: block;
+        }
+        
+        .cyber-spinner {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            border: 4px solid transparent;
+            border-top: 4px solid #00ffff;
+            border-right: 4px solid #ff00aa;
+            border-bottom: 4px solid #00ffff;
+            border-left: 4px solid #ff00aa;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .loading-text span {
+            color: #00ffff;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Profile Card - Neon Style */
+        .profile-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            display: none;
+        }
+        
+        .profile-card.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Profile Header */
+        .profile-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .profile-pic-container {
+            position: relative;
+        }
+        
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid transparent;
+            background: linear-gradient(45deg, #00ffff, #ff00aa) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            padding: 4px;
+        }
+        
+        .verified-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: #00ffff;
+            color: black;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .full-name {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ffff, #ff00aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .username-tag {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .username-tag .at {
+            color: #00ffff;
+            font-weight: bold;
+        }
+        
+        /* Badge Container */
+        .badge-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .badge.private {
+            background: linear-gradient(135deg, #ff4757, #ff0000);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+        }
+        
+        .badge.verified {
+            background: linear-gradient(135deg, #1e90ff, #00ffff);
+            color: white;
+            box-shadow: 0 0 20px rgba(30, 144, 255, 0.5);
+        }
+        
+        .badge.business {
+            background: linear-gradient(135deg, #2ecc71, #00ffaa);
+            color: white;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
+        }
+        
+        .badge.public {
+            background: linear-gradient(135deg, #a55eea, #8e44ad);
+            color: white;
+            box-shadow: 0 0 20px rgba(165, 94, 234, 0.5);
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(0, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ffff, #ff00aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Bio Section */
+        .bio-section {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 4px solid #00ffff;
+        }
+        
+        .bio-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #00ffff;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .bio-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        
+        /* Analysis Grid */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .analysis-item {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .analysis-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .analysis-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .trust-score {
+            position: relative;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .trust-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff00aa, #00ffff);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+        
+        /* Metadata */
+        .metadata {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 15px;
+            font-size: 14px;
+            color: #666;
+            border: 1px dashed rgba(0, 255, 255, 0.3);
+            margin-top: 30px;
+        }
+        
+        .creator-info {
+            color: #00ffff;
+            font-weight: bold;
+        }
+        
+        .channel-info {
+            color: #ff00aa;
+            font-weight: bold;
+        }
+        
+        /* Error Message */
+        .error-message {
+            background: rgba(255, 71, 87, 0.1);
+            border-left: 4px solid #ff4757;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+            color: #ff4757;
+            font-weight: 500;
+        }
+        
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        /* API Info */
+        .api-footer {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            font-size: 14px;
+        }
+        
+        .api-link {
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+        
+        .api-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .brand-title {
+                font-size: 32px;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .neon-search {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metadata {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="brand-header">
+            <h1 class="brand-title">🔍 DOXBINJA SCANNER</h1>
+            <div class="brand-subtitle">
+                <span class="creator">@DoxbinJA</span> • <span class="channel">@doxbinhack</span> • v2.0.0
+            </div>
+        </div>
+        
+        <div class="search-section">
+            <div class="neon-search">
+                <input type="text" id="username" placeholder="Instagram kullanıcı adı (örn: instagram)" value="instagram">
+                <button onclick="scanProfile()" id="scanBtn">TARA</button>
+            </div>
+        </div>
+        
+        <div class="loading-container" id="loading">
+            <div class="cyber-spinner"></div>
+            <div class="loading-text">
+                <span>@DoxbinJA</span> sistemi taranıyor...
+            </div>
+        </div>
+        
+        <div class="error-message" id="error"></div>
+        
+        <div class="profile-card" id="profileCard">
+            <div class="profile-header">
+                <div class="profile-pic-container">
+                    <img class="profile-pic" id="profilePic" src="" alt="Profile">
+                    <div class="verified-badge" id="verifiedIcon" style="display: none;">✓</div>
+                </div>
+                <div class="profile-info">
+                    <h2 class="full-name" id="fullName"></h2>
+                    <div class="username-tag">
+                        <span class="at">@</span><span id="usernameDisplay"></span>
+                    </div>
+                    <div class="badge-container" id="badges"></div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="posts">0</div>
+                    <div class="stat-label">GÖNDERİ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="followers">0</div>
+                    <div class="stat-label">TAKİPÇİ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="following">0</div>
+                    <div class="stat-label">TAKİP</div>
+                </div>
+            </div>
+            
+            <div class="bio-section">
+                <div class="bio-title">
+                    <span>📝 BİYOGRAFİ</span>
+                </div>
+                <div class="bio-content" id="biography"></div>
+            </div>
+            
+            <div class="analysis-grid">
+                <div class="analysis-item">
+                    <div class="analysis-label">🔐 HESAP TİPİ</div>
+                    <div class="analysis-value" id="accountType">-</div>
+                </div>
+                <div class="analysis-item">
+                    <div class="analysis-label">⭐ DOĞRULAMA</div>
+                    <div class="analysis-value" id="verification">-</div>
+                </div>
+                <div class="analysis-item">
+                    <div class="analysis-label">💼 İŞLETME</div>
+                    <div class="analysis-value" id="businessType">-</div>
+                </div>
+                <div class="analysis-item">
+                    <div class="analysis-label">📊 ETKİLEŞİM</div>
+                    <div class="analysis-value" id="engagement">-</div>
+                </div>
+            </div>
+            
+            <div class="analysis-item" style="margin-bottom: 20px;">
+                <div class="analysis-label">🎯 GÜVEN SKORU</div>
+                <div class="trust-score">
+                    <div class="trust-fill" id="trustFill" style="width: 0%;"></div>
+                </div>
+                <div style="text-align: right; margin-top: 5px; font-weight: bold;" id="trustScore">0%</div>
+            </div>
+            
+            <div class="metadata" id="metadata">
+                <div class="creator-info">@DoxbinJA</div>
+                <div class="channel-info">@doxbinhack</div>
+                <div class="scan-time" id="scanTime">-</div>
+            </div>
+        </div>
+        
+        <div class="api-footer">
+            <div>🔧 API Endpoint: <a href="#" class="api-link" id="apiUrl" target="_blank">@DoxbinJA Scanner</a></div>
+        </div>
+    </div>
+
+    <script>
+        // RENDER_API_URL - Kendi Render URL'niz ile değiştirin
+        const RENDER_API_URL = 'https://your-app.onrender.com';
+        
+        async function scanProfile() {
+            const username = document.getElementById('username').value.trim();
+            if (!username) {
+                showError('❌ Lütfen bir kullanıcı adı girin');
+                return;
+            }
+            
+            // UI'ı temizle
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('profileCard').classList.remove('show');
+            document.getElementById('error').classList.remove('show');
+            document.getElementById('scanBtn').disabled = true;
+            
+            // API URL
+            const apiUrl = `${RENDER_API_URL}/?username=${encodeURIComponent(username)}`;
+            document.getElementById('apiUrl').href = apiUrl;
+            document.getElementById('apiUrl').textContent = apiUrl;
+            
+            try {
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+                
+                if (data.status) {
+                    displayProfile(data);
+                } else {
+                    showError(data.error?.message || 'Profil bulunamadı');
+                }
+            } catch (error) {
+                showError('Bağlantı hatası: ' + error.message);
+            } finally {
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('scanBtn').disabled = false;
+            }
+        }
+        
+        function displayProfile(data) {
+            const profile = data.profile_data;
+            
+            // Temel bilgiler
+            document.getElementById('fullName').textContent = profile.basic_info.full_name || 'İsimsiz';
+            document.getElementById('usernameDisplay').textContent = profile.basic_info.username;
+            document.getElementById('profilePic').src = profile.basic_info.profile_pic || 'https://via.placeholder.com/150';
+            document.getElementById('biography').textContent = profile.basic_info.biography || 'Biyografi yok';
+            
+            // İstatistikler
+            document.getElementById('posts').textContent = profile.statistics.posts;
+            document.getElementById('followers').textContent = profile.statistics.followers;
+            document.getElementById('following').textContent = profile.statistics.following;
+            
+            // Badges
+            const badges = [];
+            if (profile.status.is_private) badges.push('<span class="badge private">🔒 GİZLİ</span>');
+            else badges.push('<span class="badge public">🌐 AÇIK</span>');
+            
+            if (profile.status.is_verified) {
+                badges.push('<span class="badge verified">✓ DOĞRULANMIŞ</span>');
+                document.getElementById('verifiedIcon').style.display = 'flex';
+            } else {
+                document.getElementById('verifiedIcon').style.display = 'none';
+            }
+            
+            if (profile.status.is_business) badges.push('<span class="badge business">💼 İŞLETME</span>');
+            
+            document.getElementById('badges').innerHTML = badges.join('');
+            
+            // Analiz
+            document.getElementById('accountType').textContent = profile.analysis.account_type;
+            document.getElementById('verification').textContent = profile.analysis.verification_level;
+            document.getElementById('businessType').textContent = profile.analysis.business_type;
+            document.getElementById('engagement').textContent = profile.analysis.engagement_rate;
+            
+            // Güven skoru
+            const trustScore = profile.analysis.trust_score;
+            document.getElementById('trustFill').style.width = trustScore + '%';
+            document.getElementById('trustScore').textContent = trustScore + '%';
+            
+            // Metadata
+            document.getElementById('scanTime').textContent = data.metadata.scan_time;
+            
+            // Kategori
+            if (profile.categories.primary) {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'analysis-item';
+                categoryDiv.innerHTML = `
+                    <div class="analysis-label">🏷️ KATEGORİ</div>
+                    <div class="analysis-value">${profile.categories.primary}</div>
+                `;
+                document.querySelector('.analysis-grid').appendChild(categoryDiv);
+            }
+            
+            document.getElementById('profileCard').classList.add('show');
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = '❌ ' + message;
+            errorDiv.classList.add('show');
+            
+            setTimeout(() => {
+                errorDiv.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Enter tuşu ile tarama
+        document.getElementById('username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                scanProfile();
+            }
+        });
+        
+        // Sayfa yüklendiğinde
+        window.onload = function() {
+            setTimeout(() => {
+                scanProfile();
+            }, 500);
+        };
+    </script>
+</body>
+</html>
